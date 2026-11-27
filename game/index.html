@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridge Runner — Canyon Courier</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="game"></div>
+
+<!-- In-flight instruments -->
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="gauge-block">
+      <div class="gauge"><span class="gauge-label">AIRSPEED</span><span class="gauge-big" id="hud-ias">0</span><span class="gauge-unit">KT</span></div>
+      <div class="gauge"><span class="gauge-label">ALTITUDE</span><span class="gauge-big" id="hud-alt">0</span><span class="gauge-unit">FT AGL · <span id="hud-alt-msl">0 MSL</span></span></div>
+      <div class="gauge"><span class="gauge-label">VERT SPEED</span><span class="gauge-big" id="hud-vsi">+0</span><span class="gauge-unit">FT/MIN</span></div>
+    </div>
+    <div class="compass-block">
+      <div class="compass-heading" id="hud-hdg">000° N</div>
+      <div class="compass-tape" id="compass-tape"></div>
+      <div class="compass-needle">▲</div>
+    </div>
+    <div class="gauge-block right">
+      <div class="gauge"><span class="gauge-label">THROTTLE <span id="hud-thr-num">0%</span></span><div class="bar"><div class="bar-fill thr" id="hud-thr"></div></div></div>
+      <div class="gauge"><span class="gauge-label">FUEL <span id="hud-fuel-num">100%</span></span><div class="bar"><div class="bar-fill fuel" id="hud-fuel"></div></div></div>
+      <div class="gauge"><span class="gauge-label">SCORE <span id="hud-score">0</span> · TIME <span id="hud-time">--:--</span></span></div>
+    </div>
+  </div>
+  <div class="hud-bottom">
+    <canvas id="horizon" width="148" height="148"></canvas>
+    <div class="mission-block">
+      <div class="mission-name" id="hud-mission"></div>
+      <div class="mission-progress" id="hud-progress"></div>
+      <div class="mute-note" id="mute-note"></div>
+    </div>
+  </div>
+  <div id="hud-warn"></div>
+  <div id="toast"></div>
+</div>
+
+<!-- Menu -->
+<div id="menu-screen" class="screen">
+  <div class="panel">
+    <h1>RIDGE RUNNER</h1>
+    <p class="tagline">Canyon courier — one valley, three ways to earn your wings.</p>
+    <div class="missions">
+      <button data-mission="rings"><strong>RING RUN</strong><span>Thread 8 rings down the canyon before the fuel runs dry.</span></button>
+      <button data-mission="landing"><strong>STRIP LANDING</strong><span>Take off, fly the circuit, put her down gentle on the strip.</span></button>
+      <button data-mission="beacon"><strong>BEACON DASH</strong><span>Race the clock to the far beacon through the ridge gusts.</span></button>
+    </div>
+    <div class="controls">
+      <span><b>↑ ↓</b> pitch</span><span><b>← →</b> bank &amp; turn</span><span><b>W / S</b> throttle</span>
+      <span><b>Mouse drag</b> steer</span><span><b>C</b> cockpit view</span><span><b>P</b> pause</span><span><b>M</b> mute</span><span><b>R</b> retry</span>
+    </div>
+    <p class="hint">Watch your speed — below 58 kt the wing stalls. Mind the fuel. The canyon does not forgive.</p>
+  </div>
+</div>
+
+<!-- Pause -->
+<div id="pause-screen" class="screen hidden">
+  <div class="panel small">
+    <h2>PAUSED</h2>
+    <p>The canyon waits. The fuel does not.</p>
+    <button id="resume-btn">RESUME</button>
+  </div>
+</div>
+
+<!-- Crash -->
+<div id="crash-screen" class="screen hidden">
+  <div class="panel small">
+    <h2>DOWN IN THE CANYON</h2>
+    <p id="crash-text"></p>
+    <p id="crash-score"></p>
+    <button id="retry-btn">FLY AGAIN (R)</button>
+    <button id="crash-menu-btn" class="ghost">MENU</button>
+  </div>
+</div>
+
+<!-- Mission complete -->
+<div id="complete-screen" class="screen hidden">
+  <div class="panel small">
+    <h2 id="complete-title">MISSION COMPLETE</h2>
+    <p id="complete-text"></p>
+    <p id="complete-score"></p>
+    <button id="again-btn">FLY AGAIN (R)</button>
+    <button id="menu-btn" class="ghost">MENU</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
